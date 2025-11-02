@@ -1,0 +1,140 @@
+<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'/><meta name='viewport' content='width=device-width,initial-scale=1'/><title>Quiz TecnoBio</title><link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap' rel='stylesheet'><style>:root{--bg1:#07121a;--bg2:#0b2327;--card:#0e1b20;--accent:#39d2b4;--accent-2:#2aa6b8;--muted:#99a6ad;--glass: rgba(255,255,255,0.03);}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg1),var(--bg2));font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#d7eef0;}header{text-align:center;padding:48px 20px 36px}.logo{display:inline-block;max-width:450px;width:55%;min-width:250px} /* ALTERADO AQUI para MAX-WIDTH: 450px e WIDTH: 55% */ .site-title{font-size:44px;margin:12px 0 0;color:transparent;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;font-weight:700}main{max-width:1100px;margin:24px auto;padding:40px 20px 80px}.quiz-wrap{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow:0 8px 30px rgba(2,8,10,0.6);} .question-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.progress{font-weight:600;color:var(--muted)}.counter{font-weight:700}.question-card{background:var(--card);padding:26px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);}.question-text{font-size:20px;margin:0 0 16px;color:#dff8f0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice-btn{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:14px;border-radius:10px;text-align:left;cursor:pointer;font-weight:600;color:#cfeee8}.choice-btn:hover{transform:translateY(-3px);transition:all .12s ease}.choice-btn.disabled{pointer-events:none;opacity:0.9}.choice-label{display:block;font-size:14px;color:var(--muted);font-weight:600}.choice-text{display:block;margin-top:6px;font-size:15px}.choice-btn.correct{border-color:rgba(23,201,100,0.18);box-shadow:0 6px 18px rgba(23,201,100,0.08);background:linear-gradient(180deg, rgba(23,201,100,0.04), rgba(23,201,100,0.01))}.choice-btn.wrong{border-color:rgba(255,92,119,0.18);box-shadow:0 6px 18px rgba(255,92,119,0.06);background:linear-gradient(180deg, rgba(255,92,119,0.03), rgba(255,92,119,0.01))}.controls{display:flex;gap:12px;justify-content:flex-end;margin-top:18px}.btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700}.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}.btn.primary{background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#042825}.score{font-size:18px;font-weight:700;color:var(--accent);}.footer-note{margin-top:18px;color:var(--muted);font-size:13px}@media(max-width:720px){.choices{grid-template-columns:1fr}.logo{width:80%;max-width:300px}.site-title{font-size:32px}}</style></head><body><header><img class='logo' src='Logo.png' alt='TecnoBio logo'><div class='site-title'>Quiz TecnoBio</div></header><main><div class='quiz-wrap'><div class='question-header'><div><div class='progress'>Estação: <span id='set-name'>Geral</span></div><div class='counter'>Pergunta <span id='current'>1</span> de <span id='total'>10</span></div></div><div style='text-align:right'><div class='score'>Pontuação: <span id='score'>0</span></div><div class='footer-note'>Atualize a página para novas 10 perguntas</div></div></div><div class='question-card'><div id='questionText' class='question-text'>Carregando pergunta...</div><div id='choices' class='choices'></div><div class='controls'><button id='prevBtn' class='btn secondary'>Anterior</button><button id='nextBtn' class='btn primary'>Próxima</button></div></div><div style='margin-top:18px;color:var(--muted);font-size:13px'><span id='resultSummary'></span></div></div></main><script>
+const QUESTIONS = [{"q": "O que significa 'CPU' em computação?", "choices": ["Unidade Central de Processamento", "Computador Pessoal Unido", "Central Peripheral Unit", "Control Processing Unit"], "a": 0}, {"q": "Qual linguagem é usada para estruturar páginas web?", "choices": ["HTML", "Python", "C++", "SQL"], "a": 0}, {"q": "O que faz o protocolo HTTP?", "choices": ["Transfere páginas web", "Armazena dados no servidor", "Criptografa arquivos", "Gerencia hardware"], "a": 0}, {"q": "O que é um 'sistema operacional'?", "choices": ["Software que gerencia recursos do computador", "Um tipo de hardware", "Um banco de dados", "Uma rede social"], "a": 0}, {"q": "Qual é o papel da GPU?", "choices": ["Processar gráficos e imagens", "Gerenciar rede", "Armazenar arquivos", "Controlar o teclado"], "a": 0}, {"q": "O que significa 'RAM'?", "choices": ["Memória de Acesso Aleatório", "Armazenamento Permanente", "Placa-mãe", "Processador"], "a": 0}, {"q": "O que é 'open source'?", "choices": ["Código aberto ao público", "Um software pago", "Um tipo de hardware", "Propriedade privada"], "a": 0}, {"q": "Qual comando é usado para listar arquivos no terminal Unix?", "choices": ["ls", "dir", "list", "show"], "a": 0}, {"q": "O que é uma 'API'?", "choices": ["Interface de Programação de Aplicações", "Programa de Antivirus Integrado", "Arquivo de Imagem", "Rede Privada"], "a": 0}, {"q": "O que significa 'HTTPs' adicional ao HTTP?", "choices": ["Conexão segura (criptografada)", "Versão lenta do HTTP", "Um tipo de servidor", "Um protocolo de email"], "a": 0}, {"q": "Qual linguagem é tipicamente usada no backend web?", "choices": ["Python", "HTML", "CSS", "Markdown"], "a": 0}, {"q": "O que é 'cloud computing'?", "choices": ["Uso de servidores remotos para serviços", "Computação somente local", "Um novo computador", "Um vírus"], "a": 0}, {"q": "O que faz um 'firewall'?", "choices": ["Filtra tráfego de rede", "Acelera o processador", "Armazena mais memória", "Cria backups automáticos"], "a": 0}, {"q": "O que é 'UX' em desenvolvimento de produtos?", "choices": ["Experiência do Usuário", "Unidade de X-processamento", "Uma linguagem", "Um banco de dados"], "a": 0}, {"q": "O que é versionamento (ex: Git)?", "choices": ["Controlar alterações de código", "Aumentar velocidade do site", "Melhorar o design", "Proteção contra vírus"], "a": 0}, {"q": "Qual é o propósito de um 'framework'?", "choices": ["Fornecer base para desenvolvimento", "Ser um tipo de hardware", "Prover internet", "Substituir linguagem"], "a": 0}, {"q": "O que significa 'SQL'?", "choices": ["Structured Query Language", "Simple Query Link", "Secure Query List", "System Quality Level"], "a": 0}, {"q": "Qual é a função de um 'router'?", "choices": ["Encaminhar pacotes entre redes", "Fornecer energia", "Armazenar dados", "Proteger contra malwares"], "a": 0}, {"q": "O que é 'machine learning'?", "choices": ["Aprendizado de máquina por dados", "Tipo de hardware", "Formato de imagem", "Linguagem de programação"], "a": 0}, {"q": "O que é um 'cookie' na web?", "choices": ["Pequeno arquivo de dados no navegador", "Um vírus", "Uma tag HTML", "Um tipo de imagem"], "a": 0}, {"q": "Qual termo define software malicioso?", "choices": ["Malware", "Firmware", "Shareware", "Freeware"], "a": 0}, {"q": "O que é 'responsivo' em design web?", "choices": ["Adapta-se a diferentes tamanhos de tela", "É rápido", "É seguro", "Só funciona em desktop"], "a": 0}, {"q": "O que faz um 'DNS'?", "choices": ["Resolve nomes de domínio em IPs", "Criptografa conexões", "Gerencia bancos de dados", "Controla cache"], "a": 0}, {"q": "Qual é o objetivo do 'backup'?", "choices": ["Salvar cópias para recuperação", "Aumentar velocidade", "Limpar disco", "Atualizar sistema"], "a": 0}, {"q": "O que é 'HTTPS' porta padrão?", "choices": ["443", "80", "21", "25"], "a": 0}, {"q": "Qual termo descreve 'rede local'?", "choices": ["LAN", "WAN", "PAN", "MAN"], "a": 0}, {"q": "O que é 'virtualização'?", "choices": ["Criar máquinas virtuais em um host", "Aumentar a memória física", "Trocar hardware", "Conectar impressoras"], "a": 0}, {"q": "O que faz um 'SSD' comparado ao HDD?", "choices": ["Armazenamento mais rápido", "Maior capacidade", "Mais barulhento", "Menor durabilidade"], "a": 0}, {"q": "O que é 'front-end'?", "choices": ["Parte visual de uma aplicação web", "Servidor que guarda dados", "Banco de dados", "Rede de computadores"], "a": 0}, {"q": "Para que serve 'HTTPS'?", "choices": ["Proteger comunicação via TLS/SSL", "Aumentar largura de banda", "Armazenar informações", "Testar hardware"], "a": 0}, {"q": "O que é 'latência' em redes?", "choices": ["Tempo de resposta entre envio e recepção", "Capacidade de armazenamento", "Taxa de transferência", "Número de usuários"], "a": 0}, {"q": "O que é 'Phishing'?", "choices": ["Tentativa de fraude por email/sites falsos", "Criptografia forte", "Atualização de software", "Backup automático"], "a": 0}, {"q": "O que significa 'IoT' (Internet of Things)?", "choices": ["Conexão de dispositivos à internet", "Novo navegador", "Uma linguagem", "Um protocolo de email"], "a": 0}, {"q": "O que é 'docker'?", "choices": ["Plataforma para containers", "Antivírus", "Editor de imagem", "Servidor web"], "a": 0}, {"q": "O que é biodiversidade?", "choices": ["Variedade de vida em um ecossistema", "Quantidade de água em um ecossistema", "Número de habitantes humanos", "Tipo de solo"], "a": 0}, {"q": "O que é extinção?", "choices": ["Desaparecimento de uma espécie", "Formação de novas espécies", "Migração sazonal", "Crescimento populacional"], "a": 0}, {"q": "Qual biome é caracterizado por florestas tropicais úmidas?", "choices": ["Amazônia", "Caatinga", "Cerrado", "Pampa"], "a": 0}, {"q": "O que é polinização?", "choices": ["Transferência de pólen entre flores", "Respiração das plantas", "Fotossíntese", "Ciclo da água"], "a": 0}, {"q": "Qual processo as plantas usam para produzir energia?", "choices": ["Fotossíntese", "Respiração anaeróbica", "Fermentação", "Digestão"], "a": 0}, {"q": "O que é um bioma?", "choices": ["Grande comunidade ecológica", "Um tipo de animal", "Uma planta rara", "Um parque nacional"], "a": 0}, {"q": "O que significa 'endemismo'?", "choices": ["Espécie exclusiva de uma região", "Espécie migratória", "Espécie domesticada", "Espécie invasora"], "a": 0}, {"q": "O que é uma espécie invasora?", "choices": ["Espécie não nativa que causa impacto", "Espécie nativa importante", "Espécie extinta", "Planta cultivada"], "a": 0}, {"q": "Qual é o papel dos decompositores?", "choices": ["Reciclar nutrientes no ecossistema", "Produzir energia via fotossíntese", "Polinizar plantas", "Predar grandes animais"], "a": 0}, {"q": "O que é sustentabilidade?", "choices": ["Práticas que atendem às necessidades atuais sem comprometer o futuro", "Crescimento econômico a qualquer custo", "Exploração ilimitada dos recursos", "Uso exclusivo de tecnologia"], "a": 0}, {"q": "Qual é a maior floresta tropical do planeta?", "choices": ["Floresta Amazônica", "Floresta do Congo", "Taiga", "Mata Atlântica"], "a": 0}, {"q": "O que são corredores ecológicos?", "choices": ["Áreas que conectam habitats", "Lagos artificiais", "Cercas de fazendas", "Rodovias"], "a": 0}, {"q": "O que é conservação in situ?", "choices": ["Proteção de espécies em seu habitat natural", "Proteção em zoológicos", "Transplante de espécies", "Criação em laboratório"], "a": 0}, {"q": "Qual é a importância das abelhas?", "choices": ["Polinização de plantas", "Produção de lã", "Decomposição", "Controle de erosão"], "a": 0}, {"q": "O que é uma zona de proteção ambiental?", "choices": ["Área com restrições para preservar natureza", "Área urbana com parques", "Área destinada a mineração", "Área de construção"], "a": 0}, {"q": "O que é um ecossistema?", "choices": ["Comunidade de organismos e ambiente", "Somente plantas", "Somente animais", "Um tipo de solo"], "a": 0}, {"q": "Como o desmatamento afeta o clima?", "choices": ["Aumenta emissões e altera ciclos locais", "Melhora a biodiversidade", "Diminui temperaturas globais", "Aumenta chuva"], "a": 0}, {"q": "O que é uma espécie ameaçada de extinção?", "choices": ["Espécie com alto risco de desaparecer", "Espécie muito comum", "Espécie invasora", "Espécie domesticada"], "a": 0}, {"q": "O que é uma cadeia alimentar?", "choices": ["Transferência de energia entre organismos", "Grupo de ecossistemas", "Conjunto de plantas", "Rede de rios"], "a": 0}, {"q": "Qual é a função das raízes nas plantas?", "choices": ["Absorver água e nutrientes", "Realizar fotossíntese", "Polinizar flores", "Produzir sementes"], "a": 0}, {"q": "O que é a Mata Atlântica?", "choices": ["Bioma brasileiro ameaçado", "Um modelo de computador", "Um tipo de rocha", "Uma planta rara"], "a": 0}, {"q": "Qual gás é liberado na queima de combustíveis fósseis que afeta clima?", "choices": ["Dióxido de carbono (CO2)", "Oxigênio (O2)", "Nitrogênio (N2)", "Hélio"], "a": 0}, {"q": "O que é recomposição florestal?", "choices": ["Replantio para restaurar áreas degradadas", "Construção de estradas", "Exploração mineral", "Criação de gado"], "a": 0}, {"q": "O que significa 'habitat'?", "choices": ["Local onde um organismo vive", "Tipo de alimento", "Período de migração", "Ciclo reprodutivo"], "a": 0}, {"q": "O que é biodiversidade genética?", "choices": ["Variedade de genes dentro de uma espécie", "Número de espécies em um local", "Quantidade de habitats", "Tipo de solo"], "a": 0}, {"q": "O que é corredor sobressalente para fauna?", "choices": ["Área que facilita movimentação entre habitats", "Uma cerca para animais", "Um tipo de semente", "Uma reserva de água"], "a": 0}, {"q": "Qual é a importância dos manguezais?", "choices": ["Proteção costeira e berçário de peixes", "Somente turismo", "Zona de mineração", "Área urbana"], "a": 0}, {"q": "O que é agricultura sustentável?", "choices": ["Métodos que preservam o ambiente e recursos", "Uso intensivo de agrotóxicos", "Desmatamento para lavoura", "Monocultura sem rotação"], "a": 0}, {"q": "O que é restauração ecológica?", "choices": ["Recuperação de ecossistemas danificados", "Construção de infraestruturas", "Abertura de novos parques industriais", "Venda de terras"], "a": 0}, {"q": "Como o aquecimento global afeta espécies marinhas?", "choices": ["Acidificação e migração de espécies", "Aumenta biodiversidade", "Protege recifes", "Diminui nível do mar"], "a": 0}, {"q": "O que é uma unidade de conservação?", "choices": ["Área protegida por lei para preservar natureza", "Área urbana para construção", "Fazenda produtiva", "Uma estrada"], "a": 0}, {"q": "Qual é a principal ameaça à biodiversidade?", "choices": ["Perda de habitat", "Clima controlado", "Aumento de polinizadores", "Proteção legal"], "a": 0}, {"q": "O que é metapopulação?", "choices": ["Conjunto de populações de uma espécie em áreas fragmentadas", "Uma única população grande", "Tipo de vegetação", "Um rio"], "a": 0}, {"q": "O que é anamnese?", "choices": ["Entrevista para obter histórico do paciente", "Aplicação de medicação", "Cirurgia emergencial", "Medida de pressão arterial"], "a": 0}, {"q": "O que é pressão arterial normal aproximada para adultos?", "choices": ["120/80 mmHg", "90/60 mmHg", "140/90 mmHg", "160/100 mmHg"], "a": 0}, {"q": "O que significa 'antisséptico'?", "choices": ["Produto que reduz micro-organismos na pele", "Tipo de vacina", "Antibiótico oral", "Soro fisiológico"], "a": 0}, {"q": "O que é higiene das mãos importante?", "choices": ["Previne infecções", "Cura doenças crônicas", "Aumenta pressão", "Melhora visão"], "a": 0}, {"q": "O que é via intravenosa (IV)?", "choices": ["Administração direta na veia", "Aplicação na pele", "Via oral", "Via inalatoria"], "a": 0}, {"q": "O que é choque anafilático?", "choices": ["Reação alérgica grave e potencialmente fatal", "Tipo de dor crônica", "Infecção bacteriana", "Inflamação leve"], "a": 0}, {"q": "O que é curativo estéril?", "choices": ["Proteção limpa para feridas", "Exposição direta ao ar", "Tipo de remédio", "Diagnóstico"], "a": 0}, {"q": "O que é sondagem vesical?", "choices": ["Inserção de cateter na bexiga para drenagem", "Exame de sangue", "Terapia respiratória", "Aplicação de pomada"], "a": 0}, {"q": "Qual é a função dos glóbulos brancos?", "choices": ["Defesa contra infecções", "Transportar oxigênio", "Coagular sangue", "Regular açúcar"], "a": 0}, {"q": "O que é escala de Glasgow?", "choices": ["Avaliação do nível de consciência", "Medida de pressão arterial", "Escala de dor", "Teste de glicemia"], "a": 0}, {"q": "O que significa 'PPE' (em inglês) usado em ambientes de saúde?", "choices": ["Equipamento de Proteção Individual", "Plano de Procedimentos Externos", "Programa de Pacientes Especiais", "Protocolo de Emergência"], "a": 0}, {"q": "O que é antisepsia pré-operatória?", "choices": ["Limpeza para reduzir micro-organismos antes da cirurgia", "Aplicação de analgésicos", "Transfusão de sangue", "Rastreamento de sinais vitais"], "a": 0}, {"q": "O que é triagem em saúde?", "choices": ["Classificação de pacientes por prioridade", "Exame físico completo", "Somente prescrição de remédios", "Transporte de pacientes"], "a": 0}, {"q": "O que significa 'sinais vitais'?", "choices": ["Parâmetros básicos como PA, FC, FR e temperatura", "Somente pressão arterial", "Apenas pulso", "Exames laboratoriais"], "a": 0}, {"q": "O que é isolamento por precaução?", "choices": ["Medidas para evitar transmissão de agentes infecciosos", "Isolamento social do paciente", "Proibição de visitas", "Exclusão do tratamento"], "a": 0}, {"q": "Como medir frequência cardíaca (FC)?", "choices": ["Contando batimentos por minuto", "Medindo pressão arterial", "Observando respiração", "Pesando o paciente"], "a": 0}, {"q": "O que é administração de medicamentos 'PRN'?", "choices": ["Quando necessário (as needed)", "Sempre em horários fixos", "Somente no hospital", "Dose única"], "a": 0}, {"q": "O que é choque hipovolêmico?", "choices": ["Perda de grande volume sanguíneo ou fluidos", "Infecção generalizada", "Reação alérgica", "Bloqueio neurológico"], "a": 0}, {"q": "O que é função dos rins?", "choices": ["Filtrar e eliminar resíduos", "Bombear sangue", "Produzir glóbulos brancos", "Controlar respiração"], "a": 0}, {"q": "O que é ventilação mecânica?", "choices": ["Suporte respiratório artificial", "Uma vacina", "Exame de imagem", "Curativo especial"], "a": 0}, {"q": "O que é glicemia capilar?", "choices": ["Medição de glicose no sangue via dedo", "Tomografia de glicose", "Exame de urina", "Teste de colesterol"], "a": 0}, {"q": "O que é uma via oral de administração?", "choices": ["Medicação tomada pela boca", "Injeção intramuscular", "Aplicação tópica", "Via intravenosa"], "a": 0}, {"q": "O que é prevenção de úlceras de pressão?", "choices": ["Mudanças de posição e cuidados com pele", "Aumento de alimentos calóricos", "Exercícios intensos", "Uso de compressas quentes"], "a": 0}, {"q": "O que é cateter central?", "choices": ["Cateter inserido em veia central para terapias", "Cateter na bexiga", "Dispositivo para medir temperatura", "Tipo de curativo"], "a": 0}, {"q": "O que é avaliação de dor com escala numérica?", "choices": ["Paciente indica dor de 0 a 10", "Medição pela pressão arterial", "Somente observação", "Exame laboratorial"], "a": 0}, {"q": "O que é hemorragia externa imediata?", "choices": ["Sangramento visível e ativo que precisa controle", "Dor interna sem sangramento", "Palidez sem sangramento", "Infecção local"], "a": 0}, {"q": "O que é vacina inativada?", "choices": ["Vacina feita com vírus/microrganismo morto que não pode reproduzir", "Vacina com RNA", "Vacina viva atenuada", "Suplemento vitamínico"], "a": 0}, {"q": "O que é eletrocardiograma (ECG)?", "choices": ["Registro da atividade elétrica do coração", "Imagem por raio-x", "Exame de sangue", "Medida de pressão intracardíaca"], "a": 0}, {"q": "O que é decúbito?", "choices": ["Posição do corpo ao deitar", "Tipo de curativo", "Medida de pressão arterial", "Escala de dor"], "a": 0}, {"q": "O que é lavagem gástrica (no contexto de intoxicação)?", "choices": ["Remoção de conteúdo gástrico via sonda para descontaminação", "Exame de fezes", "Limpeza da pele", "Aplicação de antídoto por via oral"], "a": 0}, {"q": "O que é cateterismo cardíaco?", "choices": ["Procedimento invasivo para diagnóstico ou tratamento das artérias coronárias", "Exame de sangue", "Curativo cardíaco", "Medicamento"], "a": 0}, {"q": "O que é protocolo de paragem cardíaca (BLS)?", "choices": ["Manobras de suporte básico de vida como RCP e desfibrilação", "Uso de antibióticos", "Transfusões sanguíneas", "Cirurgia emergencial"], "a": 0}, {"q": "O que é 'soro fisiológico' utilizado comumente?", "choices": ["Solução salina isotônica usada para hidratação e limpeza", "Antibiótico por via oral", "Vacina", "Anestésico"], "a": 0}];
+const TOTAL_PER_ROUND = 10;
+let roundQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = []; 
+
+// Função para embaralhar um array (Fisher-Yates)
+function shuffleArray(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+// Escolhe 10 aleatórias e embaralha as opções de cada uma
+function pickRound() {
+  const idxs = Array.from({length: QUESTIONS.length}, (_,i)=>i);
+  shuffleArray(idxs); 
+  const pick = idxs.slice(0,TOTAL_PER_ROUND).map(i=>{
+    const originalQ = QUESTIONS[i];
+    const choicesWithIndex = originalQ.choices.map((choice, index) => ({ choice, index }));
+    
+    // Identifica o índice da resposta correta original
+    const correctOriginalIndex = originalQ.a; 
+    
+    // Embaralha as opções
+    shuffleArray(choicesWithIndex);
+    
+    // Encontra a nova posição da resposta correta
+    const newCorrectIndex = choicesWithIndex.findIndex(item => item.index === correctOriginalIndex);
+    
+    // Cria a nova pergunta com opções embaralhadas e o novo índice de resposta correta
+    return {
+      q: originalQ.q,
+      choices: choicesWithIndex.map(item => item.choice),
+      a: newCorrectIndex 
+    };
+  });
+  answered = Array(TOTAL_PER_ROUND).fill(false); 
+  return pick;
+}
+
+function renderQuestion() {
+  const q = roundQuestions[currentIndex];
+  document.getElementById('questionText').textContent = q.q;
+  document.getElementById('current').textContent = currentIndex+1;
+  document.getElementById('total').textContent = TOTAL_PER_ROUND;
+  const choicesDiv = document.getElementById('choices');
+  choicesDiv.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  
+  // Limpa o estado da pergunta atual e atualiza botões
+  document.getElementById('prevBtn').disabled = currentIndex === 0;
+  document.getElementById('nextBtn').textContent = currentIndex === TOTAL_PER_ROUND - 1 ? 'Resultado' : 'Próxima';
+
+  q.choices.forEach((c,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn' + (answered[currentIndex] ? ' disabled' : '');
+    btn.dataset.index = i;
+    btn.innerHTML = `<span class="choice-label">${letters[i]}</span><span class="choice-text">${c}</span>`;
+    
+    // Se já respondeu, destaca a correta e a errada (se houver)
+    if (answered[currentIndex]) {
+        if (i === q.a) {
+            btn.classList.add('correct');
+        } else if (answered[currentIndex].selected && i === answered[currentIndex].selected && answered[currentIndex].selected !== q.a) {
+            btn.classList.add('wrong');
+        }
+    } else {
+        btn.addEventListener('click', ()=> selectChoice(i, btn));
+    }
+
+    choicesDiv.appendChild(btn);
+  });
+  updateScore();
+}
+
+function selectChoice(choiceIndex, btnEl) {
+  if (answered[currentIndex]) return;
+  const q = roundQuestions[currentIndex];
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(b=>b.classList.add('disabled'));
+  
+  // Marca o botão clicado
+  let isCorrect = false;
+  if (choiceIndex === q.a) { 
+    btnEl.classList.add('correct'); 
+    score++; 
+    isCorrect = true;
+  } else { 
+    btnEl.classList.add('wrong'); 
+    // Destaca a resposta correta
+    buttons.forEach(b=>{ if (parseInt(b.dataset.index) === q.a) b.classList.add('correct'); });
+  }
+  
+  // Armazena o estado da resposta
+  answered[currentIndex] = { answered: true, selected: choiceIndex, isCorrect: isCorrect };
+  updateScore();
+}
+
+function updateScore() { document.getElementById('score').textContent = score; }
+
+document.getElementById('prevBtn').addEventListener('click', ()=>{ 
+  if (currentIndex>0) { 
+    currentIndex--; 
+    renderQuestion(); 
+    document.getElementById('resultSummary').textContent = ''; 
+  } 
+});
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{ 
+  if (currentIndex<TOTAL_PER_ROUND-1) { 
+    currentIndex++; 
+    renderQuestion(); 
+  } else { 
+    showSummary(); 
+    document.getElementById('nextBtn').disabled = true; 
+  } 
+});
+
+function showSummary() {
+  // Recalcula a pontuação
+  let finalScore = 0;
+  answered.forEach(a => {
+    if (a && a.isCorrect) finalScore++;
+  });
+
+  const summary = `Fim do Quiz! Você acertou ${finalScore} de ${TOTAL_PER_ROUND} perguntas. Atualize a página para novas perguntas.`;
+  document.getElementById('resultSummary').textContent = summary;
+  document.getElementById('score').textContent = finalScore;
+}
+
+window.addEventListener('load', ()=>{ 
+  roundQuestions = pickRound(); 
+  score = 0; 
+  renderQuestion(); 
+});
+</script></body></html>
